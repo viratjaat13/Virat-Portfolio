@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virat Jat | Personal Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b1120;
+    color: #f1f5f9;
+    line-height: 1.6;
+}
+
+:root {
+    --primary: #8b5cf6;
+    --secondary: #06b6d4;
+    --card: #151f33;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11,17,32,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid #26334b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--secondary);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: var(--secondary);
+}
+
+.hero h3 {
+    color: var(--primary);
+    margin: 15px 0;
+    font-size: 25px;
+}
+
+.hero p {
+    color: #aab5c8;
+    margin: 20px 0;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    margin-top: 15px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 25px #8b5cf655;
+}
+
+.hero-image {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 95px;
+    font-weight: bold;
+    box-shadow: 0 0 50px #8b5cf655;
+    flex-shrink: 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--secondary);
+}
+
+.card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #26334b;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.card h3 {
+    color: var(--secondary);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #b6c2d4;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.education-grid,
+.project-grid,
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.skill {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.skill span {
+    display: block;
+    color: var(--secondary);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.project-grid .card {
+    min-height: 190px;
+}
+
+.contact-box {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-box a {
+    color: var(--secondary);
+    text-decoration: none;
+    word-break: break-word;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080d18;
+    color: #94a3b8;
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    .hero-image {
+        width: 180px;
+        height: 180px;
+        font-size: 65px;
+    }
+
+    section {
+        padding: 85px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Virat.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h3>Hello, I'm</h3>
+
+        <h1>Virat <span>Jat</span></h1>
+
+        <h3>IoT Engineering Student</h3>
+
+        <p>
+            Passionate about technology, programming and problem-solving.
+            I am exploring web development and Python while building
+            practical projects and learning new technologies.
+        </p>
+
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <div class="hero-image">VJ</div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="card about-content">
+        <p>
+            I am Virat Jat, an undergraduate student pursuing
+            B.Tech in Internet of Things (IoT) at MITS Gwalior.
+
+            I have an interest in web development, Python programming
+            and emerging technologies. I enjoy learning new skills,
+            solving problems and creating useful digital projects.
+
+            My goal is to continuously improve my technical knowledge
+            and become a skilled software professional.
+        </p>
+    </div>
+
+</section>
+
+<!-- EDUCATION SECTION -->
+<section id="education">
+
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="education-grid">
+
+        <div class="card">
+            <h3>B.Tech – Internet of Things</h3>
+            <p>Madhav Institute of Technology & Science (MITS)</p>
+            <p>Gwalior, Madhya Pradesh</p>
+            <p>2025 – 2029</p>
+            <p>Section: B</p>
+        </div>
+
+        <div class="card">
+            <h3>Academic Focus</h3>
+            <p>Programming Fundamentals</p>
+            <p>Web Development</p>
+            <p>Internet of Things</p>
+            <p>Technology & Innovation</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS SECTION -->
+<section id="skills">
+
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+
+    <div class="skills-grid">
+
+        <div class="card skill">
+            <span>🌐</span>
+            HTML
+        </div>
+
+        <div class="card skill">
+            <span>🎨</span>
+            CSS
+        </div>
+
+        <div class="card skill">
+            <span>⚡</span>
+            JavaScript
+        </div>
+
+        <div class="card skill">
+            <span>🐍</span>
+            Python
+        </div>
+
+        <div class="card skill">
+            <span>💻</span>
+            VS Code
+        </div>
+
+        <div class="card skill">
+            <span>🔧</span>
+            Git & GitHub
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="project-grid">
+
+        <div class="card">
+            <h3>Personal Portfolio</h3>
+            <p>
+                A responsive personal portfolio website built using
+                HTML and CSS to showcase my profile, skills and projects.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Student Details Form</h3>
+            <p>
+                A simple student registration form using HTML,
+                CSS and JavaScript with input fields and basic validation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Python Mini Projects</h3>
+            <p>
+                Exploring Python programming through small projects
+                focused on logic building and problem-solving.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ACHIEVEMENTS SECTION -->
+<section id="achievements">
+
+    <h2 class="section-title">My <span>Highlights</span></h2>
+
+    <div class="education-grid">
+
+        <div class="card">
+            <h3>Technical Learning</h3>
+            <p>Developing skills in Python and Frontend Web Development.</p>
+        </div>
+
+        <div class="card">
+            <h3>Project Development</h3>
+            <p>Building practical projects to strengthen technical knowledge.</p>
+        </div>
+
+        <div class="card">
+            <h3>Continuous Learning</h3>
+            <p>Exploring new technologies and improving problem-solving skills.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <div class="card contact-box">
+
+        <h3>Let's Connect!</h3>
+
+        <p>
+            Feel free to contact me for collaboration,
+            projects and learning opportunities.
+        </p>
+
+        <p style="margin-top:20px;">
+            📧 Email:
+            <a href="mailto:25io1vi144@mitsgwl.ac.in">
+                25io1vi144@mitsgwl.ac.in
+            </a>
+        </p>
+
+        <a class="btn"
+           href="mailto:25io1vi144@mitsgwl.ac.in">
+            Send Email
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Virat Jat | All Rights Reserved.</p>
+    <p>Designed with HTML, CSS & JavaScript</p>
+</footer>
+
+</body>
+</html>
